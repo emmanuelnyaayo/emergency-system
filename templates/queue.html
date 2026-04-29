@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Patient Queue — Emergency System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Patient Queue</h1>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <form method="GET" action="/queue" style="display:flex;gap:.75rem;align-items:flex-end;flex-wrap:wrap;">
+    <div class="form-group" style="margin-bottom:0;min-width:220px;">
+      <label for="room">Filter by room</label>
+      <input id="room" name="room" type="text" value="{{ request.args.get('room', '') }}" placeholder="Enter room name" />
+    </div>
+    <button type="submit" class="btn btn-primary">Apply Filter</button>
+    <a href="/queue" class="btn btn-secondary">Reset</a>
+  </form>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>Priority</th>
+          <th>Queue #</th>
+          <th>Room</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><a href="/patients/{{ p['patient_id'] }}">{{ p['name'] }}</a></td>
+          <td>{{ p['priority_level'] }}</td>
+          <td>{{ p['queue_number'] }}</td>
+          <td>{{ p['room'] }}</td>
+          <td>
+            <span class="badge badge-waiting">{{ p['status'] }}</span>
+          </td>
+          <td style="display:flex;gap:.4rem;flex-wrap:wrap;">
+            <a href="/receipt/{{ p['patient_id'] }}" class="btn btn-secondary btn-sm">Receipt</a>
+            <form method="POST" action="/attend/{{ p['patient_id'] }}" style="margin:0;">
+              <button type="submit" class="btn btn-primary btn-sm">Attend</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:2rem;">No patients in queue.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Emergency System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-box">
+
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="cross">+</div>
+      <div class="brand-text">
+        <span>Emergency System</span>
+        <span>Hospital Management Platform</span>
+      </div>
+    </div>
+
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to access your portal</p>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/login" id="login-form" autocomplete="off">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter your username" required autofocus />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+          <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password" aria-pressed="false">
+            <i class="fa-solid fa-eye icon-eye-open" aria-hidden="true"></i>
+            <i class="fa-solid fa-eye-slash icon-eye-closed" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="login-button" style="width:100%;justify-content:center;margin-top:.5rem;padding:.75rem;">
+        Sign In
+      </button>
+    </form>
+
+    <p class="login-footer">Emergency System &copy; 2026 &mdash; Authorized Personnel Only</p>
+  </div>
+</div>
+
+<script>
+  const loginForm = document.getElementById('login-form');
+  const loginButton = document.getElementById('login-button');
+  const loginPassword = document.getElementById('password');
+  const loginPasswordToggle = document.getElementById('password-toggle');
+
+  function setPasswordVisibility(input, toggleButton, visible) {
+    if (!input || !toggleButton) {
+      return;
+    }
+
+    input.type = visible ? 'text' : 'password';
+    toggleButton.setAttribute('aria-pressed', visible ? 'true' : 'false');
+    toggleButton.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+    toggleButton.classList.toggle('is-visible', visible);
+  }
+
+  if (loginPassword && loginPasswordToggle) {
+    setPasswordVisibility(loginPassword, loginPasswordToggle, false);
+    loginPasswordToggle.addEventListener('click', () => {
+      setPasswordVisibility(loginPassword, loginPasswordToggle, loginPassword.type !== 'text');
+    });
+
+    window.addEventListener('pageshow', () => {
+      setPasswordVisibility(loginPassword, loginPasswordToggle, false);
+    });
+  }
+
+  if (loginForm && loginButton) {
+    loginForm.addEventListener('submit', () => {
+      if (loginPassword && loginPasswordToggle) {
+        setPasswordVisibility(loginPassword, loginPasswordToggle, false);
+      }
+      loginButton.textContent = 'Signing you in..';
+      loginButton.disabled = true;
+      loginButton.style.opacity = '0.8';
+      loginButton.style.cursor = 'not-allowed';
+    });
+  }
+
+  window.addEventListener('pageshow', () => {
+    if (loginButton) {
+      loginButton.disabled = false;
+      loginButton.textContent = 'Sign In';
+      loginButton.style.opacity = '';
+      loginButton.style.cursor = '';
+    }
+  });
+</script>
+
+</body>
+</html>

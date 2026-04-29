@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Patient Details — Emergency System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Patient Details</h1>
+    <p style="color:var(--text-muted);margin-top:.25rem;">Detailed state view for a single patient record.</p>
+  </div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+    <a href="/patients" class="btn btn-secondary">Back</a>
+    {% if patient['status'] in ['TRIAGED', 'ATTENDED'] %}
+    <a href="/receipt/{{ patient['patient_id'] }}" class="btn btn-primary">Receipt</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card" style="max-width:760px;">
+  <div class="stats-row" style="margin-bottom:1rem;">
+    <div class="stat-card blue">
+      <span class="stat-label">Status</span>
+      <span class="stat-value" style="font-size:1.5rem;">{{ patient['status'] }}</span>
+    </div>
+    <div class="stat-card red">
+      <span class="stat-label">Priority</span>
+      <span class="stat-value" style="font-size:1.5rem;">{{ patient['priority_level'] or 'N/A' }}</span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td><strong>ID</strong></td><td>{{ patient['patient_id'] }}</td></tr>
+        <tr><td><strong>Name</strong></td><td>{{ patient['name'] }}</td></tr>
+        <tr><td><strong>Age</strong></td><td>{{ patient['age'] }}</td></tr>
+        <tr><td><strong>Gender</strong></td><td>{{ patient['gender'] }}</td></tr>
+        <tr><td><strong>Contact</strong></td><td>{{ patient['contact'] }}</td></tr>
+        <tr><td><strong>Room</strong></td><td>{{ patient['room'] or '-' }}</td></tr>
+        <tr><td><strong>Queue Number</strong></td><td>{{ patient['queue_number'] or '-' }}</td></tr>
+        <tr><td><strong>Registered At</strong></td><td>{{ patient['registered_at'] }}</td></tr>
+        <tr><td><strong>Triaged At</strong></td><td>{{ patient['triaged_at'] or '-' }}</td></tr>
+        <tr><td><strong>Attended At</strong></td><td>{{ patient['attended_at'] or '-' }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

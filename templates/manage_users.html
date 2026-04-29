@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users — Emergency System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Manage Users</h1>
+  <a href="/create_user" class="btn btn-primary">+ Add User</a>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u['user_id'] }}</td>
+          <td>{{ u['username'] }}</td>
+          <td>
+            <span class="badge {% if u['role']=='Admin' %}badge-critical{% elif u['role']=='Doctor' %}badge-waiting{% elif u['role']=='Nurse' %}badge-urgent{% else %}badge-normal{% endif %}">
+              {{ u['role'] }}
+            </span>
+          </td>
+          <td style="display:flex;gap:.4rem;flex-wrap:wrap;">
+            <a href="/edit_user/{{ u['user_id'] }}" class="btn btn-secondary btn-sm">Edit</a>
+            <a href="/reset_password/{{ u['user_id'] }}" class="btn btn-secondary btn-sm">Reset Password</a>
+            <a href="/delete_user/{{ u['user_id'] }}" class="btn btn-secondary btn-sm" onclick="return confirm('Delete this user?')">Delete</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:2rem;">No users found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

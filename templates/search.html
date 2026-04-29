@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Search Patients — Emergency System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Search Patients</h1>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <form method="POST" action="/search" style="display:flex;gap:.75rem;align-items:flex-end;">
+    <div class="form-group" style="flex:1;margin-bottom:0;">
+      <label for="keyword">Search by name</label>
+      <input id="keyword" name="keyword" type="text" placeholder="Enter patient name…" />
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</div>
+
+{% if patients %}
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Contact</th>
+          <th>State</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td>{{ p['patient_id'] }}</td>
+          <td><a href="/patients/{{ p['patient_id'] }}">{{ p['name'] }}</a></td>
+          <td>{{ p['age'] }}</td>
+          <td>{{ p['gender'] }}</td>
+          <td>{{ p['contact'] }}</td>
+          <td>{{ p['status'] }}</td>
+          <td style="display:flex;gap:.4rem;flex-wrap:wrap;">
+            <a href="/patients/{{ p['patient_id'] }}" class="btn btn-secondary btn-sm">View</a>
+            <a href="/edit/{{ p['patient_id'] }}" class="btn btn-primary btn-sm">Edit</a>
+            <a href="/delete/{{ p['patient_id'] }}" class="btn btn-secondary btn-sm"
+               onclick="return confirm('Delete this patient?')">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Triage — Emergency System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Patient Triage</h1>
+</div>
+
+<div class="card" style="max-width:520px;">
+  <form method="POST" action="/triage">
+    <div class="form-group">
+      <label for="patient_id">Patient / Admission ID</label>
+      <input id="patient_id" name="patient_id" type="number" placeholder="Enter patient ID" required />
+    </div>
+
+    <div class="form-group">
+      <label for="priority">Priority Level</label>
+      <select id="priority" name="priority" required>
+        <option value="" disabled selected>Select priority</option>
+        <option value="Critical">🔴 Critical</option>
+        <option value="Urgent">🟡 Urgent</option>
+        <option value="Normal">🟢 Normal</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Clinical Notes</label>
+      <textarea id="notes" name="notes" rows="4" placeholder="Enter symptoms, observations…"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Triage</button>
+  </form>
+</div>
+{% endblock %}

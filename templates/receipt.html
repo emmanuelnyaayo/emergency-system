@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Receipt</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; }
+      .receipt { border: 1px solid #333; padding: 16px; max-width: 400px; }
+      h1 { font-size: 18px; margin: 0 0 8px 0; }
+      .line { margin: 6px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="receipt">
+      <h1>Patient Receipt</h1>
+      <div class="line"><strong>Name:</strong> {{ patient['name'] }}</div>
+      <div class="line"><strong>Queue Number:</strong> {{ patient['queue_number'] }}</div>
+      <div class="line"><strong>Room:</strong> {{ patient['room'] }}</div>
+      <div class="line"><strong>Priority:</strong> {{ patient['priority_level'] }}</div>
+      <div class="line"><strong>Triaged At:</strong> {{ patient['triaged_at'] }}</div>
+    </div>
+  </body>
+</html>

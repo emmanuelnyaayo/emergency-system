@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Reports — Emergency System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Triage Reports</h1>
+  <a href="/pdf" class="btn btn-secondary">Download PDF</a>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Priority Level</th>
+          <th>Patient Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr>
+          <td>
+            {% if row['priority_level'] == 'Critical' %}
+              <span class="badge badge-critical">Critical</span>
+            {% elif row['priority_level'] == 'Urgent' %}
+              <span class="badge badge-urgent">Urgent</span>
+            {% else %}
+              <span class="badge badge-normal">Normal</span>
+            {% endif %}
+          </td>
+          <td><strong>{{ row['count'] }}</strong></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2" style="text-align:center;color:var(--text-muted);padding:2rem;">No triage data yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

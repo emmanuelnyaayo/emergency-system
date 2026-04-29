@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Create User — Emergency System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Create New User</h1>
+  <a href="/manage_users" class="btn btn-secondary btn-back"><i class="fa-solid fa-arrow-left"></i><span>Back</span></a>
+</div>
+
+<div class="card" style="max-width:480px;">
+  <form method="POST" action="/create_user" id="create-user-form" autocomplete="off">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" placeholder="Username" required />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="password-field">
+        <input id="password" name="password" type="password" placeholder="Strong password" required autocomplete="new-password" />
+        <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password" aria-pressed="false">
+          <i class="fa-solid fa-eye icon-eye-open" aria-hidden="true"></i>
+          <i class="fa-solid fa-eye-slash icon-eye-closed" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="role">Role</label>
+      <select id="role" name="role" required>
+        <option value="" disabled selected>Select role</option>
+        <option value="Admin">Admin</option>
+        <option value="Nurse">Nurse</option>
+        <option value="Receptionist">Receptionist</option>
+        <option value="Doctor">Doctor</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary" id="create-user-button">Create User</button>
+  </form>
+</div>
+
+<script>
+  const createUserForm = document.getElementById('create-user-form');
+  const createUserButton = document.getElementById('create-user-button');
+  const createUserPassword = document.getElementById('password');
+  const createUserPasswordToggle = document.getElementById('password-toggle');
+
+  function setPasswordVisibility(input, toggleButton, visible) {
+    if (!input || !toggleButton) {
+      return;
+    }
+
+    input.type = visible ? 'text' : 'password';
+    toggleButton.setAttribute('aria-pressed', visible ? 'true' : 'false');
+    toggleButton.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+    toggleButton.classList.toggle('is-visible', visible);
+  }
+
+  if (createUserPassword && createUserPasswordToggle) {
+    setPasswordVisibility(createUserPassword, createUserPasswordToggle, false);
+    createUserPasswordToggle.addEventListener('click', () => {
+      setPasswordVisibility(createUserPassword, createUserPasswordToggle, createUserPassword.type !== 'text');
+    });
+
+    window.addEventListener('pageshow', () => {
+      setPasswordVisibility(createUserPassword, createUserPasswordToggle, false);
+    });
+  }
+
+  if (createUserForm && createUserButton) {
+    createUserForm.addEventListener('submit', () => {
+      if (createUserPassword && createUserPasswordToggle) {
+        setPasswordVisibility(createUserPassword, createUserPasswordToggle, false);
+      }
+      createUserButton.textContent = 'Creating user...';
+      createUserButton.disabled = true;
+      createUserButton.style.opacity = '0.8';
+      createUserButton.style.cursor = 'not-allowed';
+    });
+  }
+</script>
+{% endblock %}
